@@ -1,0 +1,26 @@
+reverse control - each mutation must turn the suite red
+
+idempotency_guard_removed|exit=1|expected_red_test=test_cancel_twice_is_idempotent_and_writes_only_one_refund_row|red=True|named=True|PASS
+  FAILED tests/test_cancel_enrollment.py::test_cancel_twice_is_idempotent_and_writes_only_one_refund_row
+  FAILED tests/test_cancel_enrollment.py::test_cancel_already_cancelled_row_behaves_idempotently
+  2 failed, 18 passed in 1.68s
+late_window_also_refunds|exit=1|expected_red_test=test_cancel_after_deadline_keeps_entitlement_and_writes_no_ledger_row|red=True|named=True|PASS
+  FAILED tests/test_cancel_enrollment.py::test_cancel_after_deadline_keeps_entitlement_and_writes_no_ledger_row
+  FAILED tests/test_cancel_enrollment.py::test_deadline_boundary_is_exclusive_on_the_early_side
+  FAILED tests/test_cancel_enrollment.py::test_cancel_twice_after_late_cancellation_still_reports_no_refund
+  3 failed, 17 passed in 1.98s
+foreign_id_reported_as_403|exit=1|expected_red_test=test_cancel_with_another_members_enrollment_returns_404|red=True|named=True|PASS
+  FAILED tests/test_cancel_enrollment.py::test_cancel_with_another_members_enrollment_returns_404
+  FAILED tests/test_cancel_enrollment.py::test_cancel_with_another_org_token_returns_404
+  FAILED tests/test_cancel_enrollment.py::test_cancel_unknown_id_returns_404 - ...
+  FAILED tests/test_cancel_enrollment.py::test_cancel_soft_deleted_enrollment_returns_404
+started_session_guard_removed|exit=1|expected_red_test=test_cancel_after_session_started_returns_409|red=True|named=True|PASS
+  FAILED tests/test_cancel_enrollment.py::test_cancel_after_session_started_returns_409
+  FAILED tests/test_cancel_enrollment.py::test_cancel_after_session_ended_returns_409
+  FAILED tests/test_cancel_enrollment.py::test_cancel_returns_409_even_for_pending_review_once_session_started
+  3 failed, 17 passed in 1.69s
+deadline_boundary_inclusive|exit=1|expected_red_test=test_deadline_boundary_is_exclusive_on_the_early_side|red=True|named=True|PASS
+  FAILED tests/test_cancel_enrollment.py::test_deadline_boundary_is_exclusive_on_the_early_side
+  1 failed, 19 passed in 1.20s
+
+summary=cases:5,red_as_expected:5,unexpected:0

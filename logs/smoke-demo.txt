@@ -1,0 +1,9 @@
+academy cancellation smoke run
+seeded_sessions=3
+free_window_cancel|http=200|expect=200|refunded=True|PASS
+late_cancel|http=200|expect=200|refunded=False|PASS
+started_session|http=409|expect=409|refunded={'code': 'session_started', 'message': '课期已开始，无法取消报名'}|PASS
+other_members_id|http=404|expect=404|refunded={'code': 'enrollment_not_found', 'message': '报名不存在'}|PASS
+repeat_cancel|http=200|expect=200|refunded=True|PASS
+activity_module_calls=2
+verdict=PASS

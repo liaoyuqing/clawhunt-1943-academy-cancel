@@ -1,0 +1,15 @@
+Academy enrollment cancellation - machine-readable branch evidence
+generated_by=scripts/run_ac_checks.py
+clock_frozen_at=2026-03-02T09:00:00Z
+fields=AC|branch|expected|actual|status|note
+AC1|cancel_before_deadline|http=200, entitlement_refunded=true, cancel_reason_rows=1|http=200, entitlement_refunded=True, rows=1|PASS|cancel
+AC1|cancel_after_deadline|http=200, entitlement_refunded=false, cancel_reason_rows=0|http=200, entitlement_refunded=False, rows=0|PASS|已过免费取消时间，本次权益不退回
+AC1|cancel_after_deadline_message|message=已过免费取消时间，本次权益不退回|已过免费取消时间，本次权益不退回|PASS|
+AC2|cancel_foreign_enrollment|http=404, other_status=active, other_refund_rows=0|http=404, other_status=active, other_refund_rows=0|PASS|
+AC2|cancel_unknown_id|http=404|http=404|PASS|
+AC3|cancel_after_session_started|http=409, status=active, activity_calls_delta=0|http=409, status=active, activity_calls_delta=0|PASS|session_started
+AC3|cancel_after_session_ended|http=409|http=409|PASS|session_ended
+RULE|cancel_pending_review|http=200, entitlement_refunded=true, rows=1|http=200, entitlement_refunded=True, rows=1|PASS|
+RULE|cancel_twice_idempotent|http=200 both calls, total_refund_rows=1|first=200, second=200, total_refund_rows=1|PASS|idempotent_flag=True
+RULE|deadline_boundary_exact|entitlement_refunded=false at exactly start_at - hours|entitlement_refunded=False|PASS|
+summary=cases:10,pass:10,fail:0
